@@ -1,0 +1,6 @@
+@ProyectoConciliacion_HostAddress = http://localhost:5047
+
+GET {{ProyectoConciliacion_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
