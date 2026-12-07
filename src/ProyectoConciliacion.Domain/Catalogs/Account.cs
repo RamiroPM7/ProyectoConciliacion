@@ -18,6 +18,13 @@ public sealed class Account
         BranchId = branchId;
     }
 
+    // Used by Branch.AddAccount: the foreign key is set by EF Core when both are saved together.
+    internal Account(string name, Branch branch)
+    {
+        Name = Guard.RequiredText(name, NameMaxLength, nameof(name));
+        Branch = branch;
+    }
+
     public int Id { get; private set; }
 
     public string Name { get; private set; }

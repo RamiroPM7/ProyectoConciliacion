@@ -16,6 +16,13 @@ public sealed class Branch
         DepartmentId = departmentId;
     }
 
+    // Used by Department.AddBranch: the foreign key is set by EF Core when both are saved together.
+    internal Branch(string name, Department department)
+    {
+        Name = Guard.RequiredText(name, NameMaxLength, nameof(name));
+        Department = department;
+    }
+
     public int Id { get; private set; }
 
     public string Name { get; private set; }
@@ -26,4 +33,18 @@ public sealed class Branch
 
     /// <summary>The accounts of this branch. Not a column: EF Core fills it from Account.BranchId.</summary>
     public ICollection<Account> Accounts { get; private set; } = [];
+
+    /// <summary>Creates an account in this branch. Names cannot repeat within the same branch.</summary>
+    public Account AddAccount(string name)
+    {
+        var account = new Account(name, this);
+
+        if (Accounts.Any(a => string.Equals(a.Name, account.Name, StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new InvalidOperationException($"Branch '{Name}' already has an account named '{account.Name}'.");
+        }
+
+        Accounts.Add(account);
+        return account;
+    }
 }
