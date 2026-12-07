@@ -22,4 +22,12 @@ public sealed class Department
 
     /// <summary>The branches in this zone. Not a column: EF Core fills it from Branch.DepartmentId.</summary>
     public ICollection<Branch> Branches { get; private set; } = [];
+
+    /// <summary>Creates a branch in this zone.</summary>
+    public Branch AddBranch(string name)
+    {
+        var branch = new Branch(name, this);
+        Branches.Add(branch);
+        return branch;
+    }
 }
