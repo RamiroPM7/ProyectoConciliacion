@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="ProyectoConciliacion.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/ProyectoConciliacion.Api/ProyectoConciliacion.Api.csproj" />
+    <Project Path="src/ProyectoConciliacion.Application/ProyectoConciliacion.Application.csproj" />
+    <Project Path="src/ProyectoConciliacion.Domain/ProyectoConciliacion.Domain.csproj" />
+    <Project Path="src/ProyectoConciliacion.Infrastructure/ProyectoConciliacion.Infrastructure.csproj" />
+  </Folder>
 </Solution>

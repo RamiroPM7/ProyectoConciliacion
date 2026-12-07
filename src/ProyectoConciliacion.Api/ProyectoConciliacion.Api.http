@@ -1,0 +1,6 @@
+@ProyectoConciliacion_Api_HostAddress = http://localhost:5047
+
+GET {{ProyectoConciliacion_Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
