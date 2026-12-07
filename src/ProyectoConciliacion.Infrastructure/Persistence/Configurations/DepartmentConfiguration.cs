@@ -14,6 +14,7 @@ internal sealed class DepartmentConfiguration : IEntityTypeConfiguration<Departm
 
         builder.Property(d => d.Name)
             .HasMaxLength(Department.NameMaxLength)
+            .UseCollation(SqlCollations.CaseAndAccentInsensitive)
             .IsRequired();
 
         builder.HasIndex(d => d.Name).IsUnique();

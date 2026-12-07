@@ -14,6 +14,7 @@ internal sealed class AccountConfiguration : IEntityTypeConfiguration<Account>
 
         builder.Property(a => a.Name)
             .HasMaxLength(Account.NameMaxLength)
+            .UseCollation(SqlCollations.CaseAndAccentInsensitive)
             .IsRequired();
 
         // The same name may exist in different branches ("Caja" in each one),

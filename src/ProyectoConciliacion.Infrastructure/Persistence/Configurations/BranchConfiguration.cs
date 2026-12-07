@@ -14,6 +14,7 @@ internal sealed class BranchConfiguration : IEntityTypeConfiguration<Branch>
 
         builder.Property(b => b.Name)
             .HasMaxLength(Branch.NameMaxLength)
+            .UseCollation(SqlCollations.CaseAndAccentInsensitive)
             .IsRequired();
 
         builder.HasIndex(b => b.Name).IsUnique();

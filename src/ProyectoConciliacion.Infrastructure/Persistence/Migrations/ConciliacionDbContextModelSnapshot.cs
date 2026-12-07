@@ -35,7 +35,8 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
+                        .HasColumnType("nvarchar(150)")
+                        .UseCollation("Latin1_General_100_CI_AI");
 
                     b.HasKey("Id");
 
@@ -59,7 +60,8 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(100)")
+                        .UseCollation("Latin1_General_100_CI_AI");
 
                     b.HasKey("Id");
 
@@ -82,7 +84,8 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasColumnType("nvarchar(100)")
+                        .UseCollation("Latin1_General_100_CI_AI");
 
                     b.HasKey("Id");
 
@@ -90,6 +93,123 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("Departments", (string)null);
+                });
+
+            modelBuilder.Entity("ProyectoConciliacion.Domain.Mappings.AccountMapping", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AccountId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ExternalCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("SourceSystem")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AccountId");
+
+                    b.HasIndex("SourceSystem", "AccountId")
+                        .IsUnique();
+
+                    b.HasIndex("SourceSystem", "ExternalCode")
+                        .IsUnique();
+
+                    b.ToTable("AccountMappings", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_AccountMappings_SourceSystem", "[SourceSystem] IN ('Erp', 'Core', 'Cards')");
+                        });
+                });
+
+            modelBuilder.Entity("ProyectoConciliacion.Domain.Mappings.BranchMapping", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ExternalCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("SourceSystem")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("SourceSystem", "BranchId")
+                        .IsUnique();
+
+                    b.HasIndex("SourceSystem", "ExternalCode")
+                        .IsUnique();
+
+                    b.ToTable("BranchMappings", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_BranchMappings_SourceSystem", "[SourceSystem] IN ('Erp', 'Core', 'Cards')");
+                        });
+                });
+
+            modelBuilder.Entity("ProyectoConciliacion.Domain.Mappings.DepartmentMapping", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DepartmentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ExternalCode")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<string>("SourceSystem")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("SourceSystem", "DepartmentId")
+                        .IsUnique();
+
+                    b.HasIndex("SourceSystem", "ExternalCode")
+                        .IsUnique();
+
+                    b.ToTable("DepartmentMappings", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_DepartmentMappings_SourceSystem", "[SourceSystem] IN ('Erp', 'Core', 'Cards')");
+                        });
                 });
 
             modelBuilder.Entity("ProyectoConciliacion.Domain.Users.User", b =>
@@ -139,6 +259,39 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
                 {
                     b.HasOne("ProyectoConciliacion.Domain.Catalogs.Department", "Department")
                         .WithMany("Branches")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Department");
+                });
+
+            modelBuilder.Entity("ProyectoConciliacion.Domain.Mappings.AccountMapping", b =>
+                {
+                    b.HasOne("ProyectoConciliacion.Domain.Catalogs.Account", "Account")
+                        .WithMany()
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("ProyectoConciliacion.Domain.Mappings.BranchMapping", b =>
+                {
+                    b.HasOne("ProyectoConciliacion.Domain.Catalogs.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Branch");
+                });
+
+            modelBuilder.Entity("ProyectoConciliacion.Domain.Mappings.DepartmentMapping", b =>
+                {
+                    b.HasOne("ProyectoConciliacion.Domain.Catalogs.Department", "Department")
+                        .WithMany()
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
