@@ -363,3 +363,6 @@ MigrationBackup/
 FodyWeavers.xsd
 # Local environment overrides (never committed)
 .env
+
+# Files written by tools/DataGenerator (synthetic, regenerated on demand)
+/output/
