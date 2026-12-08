@@ -106,6 +106,9 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
                     b.Property<int>("AccountId")
                         .HasColumnType("int");
 
+                    b.Property<int>("BranchId")
+                        .HasColumnType("int");
+
                     b.Property<string>("ExternalCode")
                         .IsRequired()
                         .HasMaxLength(50)
@@ -120,12 +123,12 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AccountId");
+                    b.HasIndex("AccountId", "BranchId");
 
                     b.HasIndex("SourceSystem", "AccountId")
                         .IsUnique();
 
-                    b.HasIndex("SourceSystem", "ExternalCode")
+                    b.HasIndex("SourceSystem", "BranchId", "ExternalCode")
                         .IsUnique();
 
                     b.ToTable("AccountMappings", null, t =>
@@ -270,7 +273,8 @@ namespace ProyectoConciliacion.Infrastructure.Persistence.Migrations
                 {
                     b.HasOne("ProyectoConciliacion.Domain.Catalogs.Account", "Account")
                         .WithMany()
-                        .HasForeignKey("AccountId")
+                        .HasForeignKey("AccountId", "BranchId")
+                        .HasPrincipalKey("Id", "BranchId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 

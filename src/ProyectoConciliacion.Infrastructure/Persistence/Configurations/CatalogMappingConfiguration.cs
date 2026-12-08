@@ -11,10 +11,15 @@ internal static class CatalogMappingConfiguration
     private const int SourceSystemMaxLength = 10;
 
     /// <param name="catalogKeyName">The foreign key column, e.g. "BranchId".</param>
+    /// <param name="codeScopeKeyName">
+    /// Optional column the codes are numbered within, e.g. "BranchId" for accounts.
+    /// Without it, a code is unique in the whole system.
+    /// </param>
     public static void ConfigureMapping<TMapping>(
         EntityTypeBuilder<TMapping> builder,
         string tableName,
-        string catalogKeyName)
+        string catalogKeyName,
+        string? codeScopeKeyName = null)
         where TMapping : CatalogMapping
     {
         // Only the values of the SourceSystem enum are accepted: 'Erp', 'Core', 'Cards'.
@@ -37,8 +42,16 @@ internal static class CatalogMappingConfiguration
             .IsRequired();
 
         // One-to-one per system:
-        // a code points to a single catalog item...
-        builder.HasIndex(m => new { m.SourceSystem, m.ExternalCode }).IsUnique();
+        // a code points to a single catalog item (within its scope, if it has one)...
+        if (codeScopeKeyName is null)
+        {
+            builder.HasIndex(m => new { m.SourceSystem, m.ExternalCode }).IsUnique();
+        }
+        else
+        {
+            builder.HasIndex(nameof(CatalogMapping.SourceSystem), codeScopeKeyName, nameof(CatalogMapping.ExternalCode))
+                .IsUnique();
+        }
 
         // ...and a catalog item has a single code in each system.
         builder.HasIndex(nameof(CatalogMapping.SourceSystem), catalogKeyName).IsUnique();
