@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ProyectoConciliacion.Domain.Catalogs;
+using ProyectoConciliacion.Domain.Mappings;
 using ProyectoConciliacion.Domain.Users;
 
 namespace ProyectoConciliacion.Infrastructure.Persistence;
@@ -15,6 +16,12 @@ public sealed class ConciliacionDbContext(DbContextOptions<ConciliacionDbContext
     public DbSet<Account> Accounts => Set<Account>();
 
     public DbSet<User> Users => Set<User>();
+
+    public DbSet<DepartmentMapping> DepartmentMappings => Set<DepartmentMapping>();
+
+    public DbSet<BranchMapping> BranchMappings => Set<BranchMapping>();
+
+    public DbSet<AccountMapping> AccountMappings => Set<AccountMapping>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

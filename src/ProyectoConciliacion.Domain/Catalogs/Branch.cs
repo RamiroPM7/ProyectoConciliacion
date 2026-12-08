@@ -39,7 +39,8 @@ public sealed class Branch
     {
         var account = new Account(name, this);
 
-        if (Accounts.Any(a => string.Equals(a.Name, account.Name, StringComparison.OrdinalIgnoreCase)))
+        // Same rule as the database: case and accents are ignored ("Credito" = "Crédito").
+        if (Accounts.Any(a => SameName(a.Name, account.Name)))
         {
             throw new InvalidOperationException($"Branch '{Name}' already has an account named '{account.Name}'.");
         }
@@ -47,4 +48,11 @@ public sealed class Branch
         Accounts.Add(account);
         return account;
     }
+
+    private static bool SameName(string left, string right) =>
+        string.Compare(
+            left,
+            right,
+            System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) == 0;
 }
