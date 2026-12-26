@@ -5,4 +5,7 @@
     <Project Path="src/ProyectoConciliacion.Domain/ProyectoConciliacion.Domain.csproj" />
     <Project Path="src/ProyectoConciliacion.Infrastructure/ProyectoConciliacion.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ProyectoConciliacion.Domain.Tests/ProyectoConciliacion.Domain.Tests.csproj" />
+  </Folder>
 </Solution>
