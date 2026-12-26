@@ -27,8 +27,17 @@ public static class DependencyInjection
             if (seedSampleData)
             {
                 // Runs after migrations are applied (dotnet ef database update or Database.Migrate).
-                options.UseSeeding((context, _) => CatalogSeeder.Seed(context));
-                options.UseAsyncSeeding((context, _, cancellationToken) => CatalogSeeder.SeedAsync(context, cancellationToken));
+                // Catalogs go first: the mappings point to them.
+                options.UseSeeding((context, _) =>
+                {
+                    CatalogSeeder.Seed(context);
+                    MappingSeeder.Seed(context);
+                });
+                options.UseAsyncSeeding(async (context, _, cancellationToken) =>
+                {
+                    await CatalogSeeder.SeedAsync(context, cancellationToken);
+                    await MappingSeeder.SeedAsync(context, cancellationToken);
+                });
             }
         });
 
