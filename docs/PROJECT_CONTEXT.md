@@ -128,8 +128,8 @@ tools/
 | Estructura Clean Architecture | ✅ hecho |
 | Catálogos y seed | ✅ hecho |
 | Tablas de mapeo | ✅ hecho (PR #4) |
-| Códigos de cuenta por sucursal | 🔄 rama `feature/account-codes-per-branch` |
-| Datos de ejemplo de los mapeos | ⏳ pendiente |
+| Códigos de cuenta por sucursal | ✅ hecho (PR #5) |
+| Datos de ejemplo de los mapeos | ✅ hecho |
 | Generador (rediseño con catálogos y mapeos) | ⏳ pendiente; existe una versión vieja en `feature/data-generator` |
 | Base `CoreBanking`, LocalStack y S3 | ⏳ pendiente |
 | Ingesta y motor de conciliación | ⏳ pendiente |
