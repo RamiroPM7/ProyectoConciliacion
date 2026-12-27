@@ -54,5 +54,5 @@ public sealed class Branch
             left,
             right,
             System.Globalization.CultureInfo.InvariantCulture,
-            System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) == 0;
+            System.Globalization.CompareOptions.IgnoreCase) == 0;
 }
