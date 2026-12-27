@@ -114,6 +114,8 @@ tools/
 | Bogus | datos sintéticos |
 | Terraform | infraestructura como código (fase final) |
 | GitHub | repositorio y Pull Requests |
+| xUnit | pruebas automáticas de las reglas de `Domain` |
+| GitHub Actions | CI: compila y corre las pruebas en cada PR y en `master` |
 
 ## 11. Entorno local
 
@@ -130,6 +132,8 @@ tools/
 | Tablas de mapeo | ✅ hecho (PR #4) |
 | Códigos de cuenta por sucursal | ✅ hecho (PR #5) |
 | Datos de ejemplo de los mapeos | ✅ hecho |
+| Pruebas de `Domain` (xUnit) | ✅ hecho (PR #7) |
+| CI con GitHub Actions | ✅ hecho (PR #8) |
 | Generador (rediseño con catálogos y mapeos) | ⏳ pendiente; existe una versión vieja en `feature/data-generator` |
 | Base `CoreBanking`, LocalStack y S3 | ⏳ pendiente |
 | Ingesta y motor de conciliación | ⏳ pendiente |
