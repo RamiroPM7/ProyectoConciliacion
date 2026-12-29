@@ -17,6 +17,8 @@ Las reglas de negocio, los sistemas y el estado de cada pieza están en `docs/PR
 4. Compila y corre las pruebas antes del commit.
 5. Abre un PR a `master` y haz el merge cuando el CI pase.
 
+Las tarjetas pendientes están en Jira (proyecto `SCRUM`, etiqueta `plan`). El comando `/siguiente` hace este ciclo con la primera de la lista.
+
 Conversa en español. El código, los commits y los PR van en inglés.
 
 Cada herramienta nueva debe resolver un problema real del proyecto y poder justificarse en una entrevista.
