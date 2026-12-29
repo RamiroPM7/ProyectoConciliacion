@@ -134,6 +134,7 @@ tools/
 | Datos de ejemplo de los mapeos | ✅ hecho |
 | Pruebas de `Domain` (xUnit) | ✅ hecho (PR #7) |
 | CI con GitHub Actions | ✅ hecho (PR #8) |
+| Comando `/siguiente` para trabajar tarjeta por tarjeta | ✅ hecho |
 | Generador (rediseño con catálogos y mapeos) | ⏳ pendiente; existe una versión vieja en `feature/data-generator` |
 | Base `CoreBanking`, LocalStack y S3 | ⏳ pendiente |
 | Ingesta y motor de conciliación | ⏳ pendiente |
